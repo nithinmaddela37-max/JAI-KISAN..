@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d2a">
+<title>Jai Kisan | Connecting Farmers</title>
+<meta name="description" content="Jai Kisan connects farmers and buyers across Telangana and India.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #174b32;
+  --dark: #103923;
+  --light: #f4f8ef;
+  --lime: #d8ef9c;
+  --muted: #718076;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "DM Sans", "Noto Sans Telugu", sans-serif;
+  color: #17251c;
+  line-height: 1.6;
+}
+
+body.telugu {
+  font-family: "Noto Sans Telugu", sans-serif;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; }
+
+.container {
+  width: min(1160px, calc(100% - 40px));
+  margin: auto;
+}
+
+.announcement {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 9px;
+  font-size: 12px;
+}
+
+.header {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px max(20px, calc((100% - 1160px)/2));
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #e9eee7;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.1;
+}
+
+.brand b { color: #78a54e; }
+.brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #87978b;
+  margin-top: 5px;
+}
+
+.logo { font-size: 30px; }
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #526057;
+}
+
+nav a:hover { color: var(--green); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: var(--green);
+  background: #edf3e9;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 19px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn-light {
+  background: #eaf2e5;
+  color: var(--green);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: #edf3e9;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 20px;
+  color: var(--green);
+}
+
+.hero {
+  background: linear-gradient(120deg, #f3f8ed, #fbfcf8);
+  padding-top: 75px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.hero-copy { padding-bottom: 50px; }
+
+.eyebrow {
+  display: block;
+  color: #72935a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 64px);
+  letter-spacing: -3px;
+  line-height: 1.08;
+  color: #173c29;
+  margin-bottom: 20px;
+}
+
+h1 em, h2 em {
+  color: #71994f;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.hero-copy > p {
+  color: var(--muted);
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 27px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 32px;
+}
+
+.trust > span { font-size: 22px; }
+.trust strong, .trust small { display: block; }
+.trust strong { font-size: 12px; }
+.trust small { font-size: 10px; color: var(--muted); }
+
+.hero-image {
+  position: relative;
+  height: 430px;
+  padding: 15px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 45% 45% 18px 18px;
+  border: 7px solid white;
+  box-shadow: 0 18px 55px #19372220;
+}
+
+.floating-card, .location-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 13px 16px;
+  border-radius: 13px;
+  box-shadow: 0 10px 30px #19372220;
+  font-size: 21px;
+}
+
+.floating-card { top: 95px; left: -15px; }
+.location-card { bottom: 45px; right: -5px; }
+
+.floating-card strong, .location-card strong,
+.floating-card small, .location-card small {
+  display: block;
+}
+
+.floating-card strong, .location-card strong {
+  font-size: 11px;
+  color: var(--green);
+}
+
+.floating-card small, .location-card small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.highlights {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  padding: 22px 0;
+  border-top: 1px solid #e4ecdf;
+  font-size: 12px;
+  font-weight: 700;
+  color: #617363;
+}
+
+.section { padding: 85px 0; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+h2 {
+  color: #1c3b29;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.section-heading p, .center-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.text-link {
+  color: #477b3f;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category {
+  border: 1px solid #e9eee7;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .25s;
+  background: white;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #19372215;
+}
+
+.category img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  display: block;
+}
+
+.category div { padding: 15px; }
+.category h3 { font-size: 15px; color: #263d2d; }
+.category p { font-size: 11px; color: #849087; }
+
+.notice {
+  font-size: 10px;
+  color: #879188;
+  margin-top: 18px;
+}
+
+.how-section { background: #f6f8f2; }
+
+.center-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.center-heading .eyebrow { margin-bottom: 10px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.step {
+  position: relative;
+  padding: 26px;
+  background: white;
+  border: 1px solid #e9eee5;
+  border-radius: 15px;
+}
+
+.step-icon {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.step > small {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: #9aac91;
+  font-weight: 800;
+}
+
+.step h3 { color: #24402d; font-size: 16px; }
+.step p { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+.join-section { padding: 65px 0; }
+
+.join-panel {
+  background: var(--dark);
+  border-radius: 22px;
+  padding: 55px;
+  color: white;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  overflow: hidden;
+}
+
+.light { color: #b4d38e; }
+
+.join-panel h2 {
+  color: white;
+  margin: 12px 0;
+}
+
+.join-panel h2 em { color: var(--lime); }
+
+.join-panel p {
+  color: #c3d2c6;
+  font-size: 13px;
+  max-width: 450px;
+  margin-bottom: 22px;
+}
+
+.btn-white {
+  background: #e6f0d8;
+  color: #21472c;
+}
+
+.btn-glass {
+  color: white;
+  border-color: #ffffff50;
+  background: #ffffff12;
+}
+
+.join-art {
+  font-size: 65px;
+  text-align: center;
+  padding: 45px 0;
+  background: radial-gradient(circle, #4e8051, #173e2a);
+  border-radius: 50%;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+}
+
+.about-grid p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.about-grid ul {
+  list-style: none;
+  color: #4d7546;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+.about-grid li { margin: 9px 0; }
+
+footer {
+  background: #102e20;
+  color: #d8e4d9;
+  padding: 50px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+.footer-grid p {
+  color: #a9bcae;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.footer-grid h4 {
+  color: white;
+  margin-bottom: 12px;
+}
+
+.footer-grid a:not(.brand) {
+  display: block;
+  color: #b4c5b7;
+  font-size: 12px;
+  margin: 9px 0;
+}
+
+.footer-brand { color: white; }
+
+.footer-bottom {
+  border-top: 1px solid #ffffff20;
+  padding: 18px 0;
+  color: #91a899;
+  font-size: 11px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  background: #173e2a;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 10px;
+  z-index: 30;
+  transition: .25s;
+  font-size: 12px;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media(max-width: 850px) {
+  .header { padding: 12px 20px; }
+  nav { gap: 13px; }
+  .hero-grid { gap: 25px; }
+  .hero h1 { font-size: 48px; }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .category img { height: 150px; }
+  .highlights { gap: 20px; }
+}
+
+@media(max-width: 650px) {
+  .header { min-height: 70px; gap: 10px; }
+  .menu-toggle { display: block; margin-left: auto; }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 12px 25px #19372220;
+    flex-direction: column;
+  }
+
+  nav.open { display: flex; }
+  .nav-actions .btn { display: none; }
+  .hero { padding-top: 42px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-copy { padding-bottom: 5px; }
+  .hero h1 { font-size: 45px; }
+  .hero-image { height: 320px; }
+  .highlights {
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+
+  .section { padding: 60px 0; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .categories { gap: 12px; }
+  .category img { height: 125px; }
+  .steps { grid-template-columns: 1fr; }
+
+  .join-panel {
+    grid-template-columns: 1fr;
+    padding: 30px 22px;
+  }
+
+  .join-art {
+    font-size: 40px;
+    padding: 25px;
+    margin-top: 20px;
+  }
+
+  .about-grid { grid-template-columns: 1fr; gap: 20px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+}
+
+@media(max-width: 380px) {
+  .container { width: calc(100% - 26px); }
+  .hero h1 { font-size: 39px; }
+  .category img { height: 110px; }
+  .floating-card, .location-card { padding: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement" data-en="🌾 Built for Telangana farmers. Growing across India." data-te="🌾 తెలంగాణ రైతుల కోసం. భారతదేశమంతటా విస్తరిస్తూ.">
+🌾 Built for Telangana farmers. Growing across India.
+</div>
+
+<header class="header">
+  <a class="brand" href="#home">
+    <span class="logo">🌱</span>
+    <span>Jai <b>Kisan</b><small>GROW TOGETHER</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+  <nav id="mainNav">
+    <a href="#home" data-en="Home" data-te="హోమ్">Home</a>
+    <a href="#marketplace" data-en="Marketplace" data-te="మార్కెట్">Marketplace</a>
+    <a href="#how" data-en="How it works" data-te="ఎలా పనిచేస్తుంది">How it works</a>
+    <a href="#about" data-en="About" data-te="మా గురించి">About</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button id="languageToggle" class="lang-btn">తెలుగు</button>
+    <a class="btn btn-primary" href="#join" data-en="Join Jai Kisan" data-te="జై కిసాన్‌లో చేరండి">Join Jai Kisan</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-en="🌿 A BETTER WAY TO TRADE AGRICULTURE" data-te="🌿 వ్యవసాయ వాణిజ్యానికి మెరుగైన మార్గం">🌿 A BETTER WAY TO TRADE AGRICULTURE</span>
+
+      <h1 data-en="Good crops deserve a <em>better market.</em>" data-te="మంచి పంటలకు <em>మంచి మార్కెట్.</em>">
+        Good crops deserve a <em>better market.</em>
+      </h1>
+
+      <p data-en="Jai Kisan brings farmers and buyers closer. Discover produce, connect directly, and build stronger agricultural relationships."
+         data-te="జై కిసాన్ రైతులు మరియు కొనుగోలుదారులను దగ్గర చేస్తుంది. పంటలను కనుగొనండి, నేరుగా సంప్రదించండి.">
+        Jai Kisan brings farmers and buyers closer. Discover produce, connect directly, and build stronger agricultural relationships.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#marketplace" class="btn btn-primary" data-en="Explore marketplace ↗" data-te="మార్కెట్ చూడండి ↗">Explore marketplace ↗</a>
+        <a href="#join" class="btn btn-light" data-en="I'm a farmer" data-te="నేను రైతును">I'm a farmer</a>
+      </div>
+
+      <div class="trust">
+        <span>🌾 👨🏽‍🌾 🥬</span>
+        <div>
+          <strong data-en="A growing community" data-te="ఎదుగుతున్న సమాజం">A growing community</strong>
+          <small data-en="Connecting local agriculture" data-te="స్థానిక వ్యవసాయాన్ని కలుపుతూ">Connecting local agriculture</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Green agricultural fields">
+      <div class="floating-card">
+        🌾
+        <span>
+          <strong data-en="Fresh from the farm" data-te="పొలం నుండి తాజా పంట">Fresh from the farm</strong>
+          <small data-en="Discover local produce" data-te="స్థానిక పంటలను చూడండి">Discover local produce</small>
+        </span>
+      </div>
+      <div class="location-card">
+        📍
+        <span>
+          <strong data-en="Starting in Telangana" data-te="తెలంగాణలో ప్రారంభం">Starting in Telangana</strong>
+          <small data-en="Expanding across India" data-te="భారతదేశమంతటా విస్తరణ">Expanding across India</small>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container highlights">
+    <span data-en="🌱 Farmer-first platform" data-te="🌱 రైతులకు ప్రాధాన్యత">🌱 Farmer-first platform</span>
+    <span data-en="🤝 Direct connections" data-te="🤝 నేరుగా అనుసంధానం">🤝 Direct connections</span>
+    <span data-en="📍 Local to national reach" data-te="📍 స్థానికం నుండి దేశవ్యాప్తం">📍 Local to national reach</span>
+  </div>
+</section>
+
+<section class="section" id="marketplace">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow" data-en="EXPLORE THE MARKET" data-te="మార్కెట్‌ను అన్వేషించండి">EXPLORE THE MARKET</span>
+        <h2 data-en="Discover what's <em>growing.</em>" data-te="ఏమి పండుతోందో <em>చూడండి.</em>">Discover what's <em>growing.</em></h2>
+        <p data-en="Explore agricultural produce categories." data-te="వ్యవసాయ పంటల విభాగాలను అన్వేషించండి.">Explore agricultural produce categories.</p>
+      </div>
+      <a href="#join" class="text-link" data-en="Join to get started ↗" data-te="ప్రారంభించడానికి చేరండి ↗">Join to get started ↗</a>
+    </div>
+
+    <div class="categories">
+      <a href="#join" class="category">
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=80" alt="Grains">
+        <div><h3 data-en="Grains" data-te="ధాన్యాలు">Grains</h3><p data-en="Rice, wheat, maize" data-te="వరి, గోధుమ, మొక్కజొన్న">Rice, wheat, maize</p></div>
+      </a>
+
+      <a href="#join" class="category">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Vegetables">
+        <div><h3 data-en="Vegetables" data-te="కూరగాయలు">Vegetables</h3><p data-en="Fresh seasonal produce" data-te="తాజా సీజనల్ పంటలు">Fresh seasonal produce</p></div>
+      </a>
+
+      <a href="#join" class="category">
+        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=80" alt="Fruits">
+        <div><h3 data-en="Fruits" data-te="పండ్లు">Fruits</h3><p data-en="Farm-fresh fruit" data-te="తాజా పండ్లు">Farm-fresh fruit</p></div>
+      </a>
+
+      <a href="#join" class="category">
+        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80" alt="Other crops">
+        <div><h3 data-en="Other crops" data-te="ఇతర పంటలు">Other crops</h3><p data-en="Pulses, oilseeds and more" data-te="పప్పుధాన్యాలు, నూనెగింజలు">Pulses, oilseeds and more</p></div>
+      </a>
+    </div>
+
+    <p class="notice" data-en="ⓘ These are sample categories. Live farmer listings will be added in a later phase." data-te="ⓘ ఇవి నమూనా విభాగాలు మాత్రమే. నిజమైన రైతుల పంటల వివరాలు తదుపరి దశలో జోడిస్తాము.">
+      ⓘ These are sample categories. Live farmer listings will be added in a later phase.
+    </p>
+  </div>
+</section>
+
+<section class="section how-section" id="how">
+  <div class="container">
+    <div class="center-heading">
+      <span class="eyebrow" data-en="SIMPLE BY DESIGN" data-te="సులభమైన విధానం">SIMPLE BY DESIGN</span>
+      <h2 data-en="A better connection, <em>step by step.</em>" data-te="మెరుగైన అనుసంధానం, <em>దశలవారీగా.</em>">A better connection, <em>step by step.</em></h2>
+      <p data-en="A straightforward experience for farmers and buyers." data-te="రైతులు మరియు కొనుగోలుదారులకు సులభమైన అనుభవం.">A straightforward experience for farmers and buyers.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <span class="step-icon">👨🏽‍🌾</span>
+        <small>01</small>
+        <h3 data-en="Farmers list produce" data-te="రైతులు పంటలను నమోదు చేస్తారు">Farmers list produce</h3>
+        <p data-en="Add crop details, quantity, expected price and location." data-te="పంట వివరాలు, పరిమాణం, ధర మరియు ప్రాంతాన్ని జోడించండి.">Add crop details, quantity, expected price and location.</p>
+      </article>
+
+      <article class="step">
+        <span class="step-icon">🔎</span>
+        <small>02</small>
+        <h3 data-en="Buyers discover crops" data-te="కొనుగోలుదారులు పంటలను కనుగొంటారు">Buyers discover crops</h3>
+        <p data-en="Explore available produce and find listings by crop or location." data-te="అందుబాటులో ఉన్న పంటలను ప్రాంతాల వారీగా చూడండి.">Explore available produce and find listings by crop or location.</p>
+      </article>
+
+      <article class="step">
+        <span class="step-icon">🤝</span>
+        <small>03</small>
+        <h3 data-en="Connect and request" data-te="సంప్రదించి అభ్యర్థించండి">Connect and request</h3>
+        <p data-en="Send a purchase request and discuss details directly." data-te="కొనుగోలు అభ్యర్థన పంపి వివరాలను నేరుగా చర్చించండి.">Send a purchase request and discuss details directly.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="join-section" id="join">
+  <div class="container join-panel">
+    <div>
+      <span class="eyebrow light" data-en="YOUR MARKETPLACE STARTS HERE" data-te="మీ మార్కెట్‌ప్లేస్ ఇక్కడ ప్రారంభం">YOUR MARKETPLACE STARTS HERE</span>
+      <h2 data-en="Let's grow a stronger <em>farm community.</em>" data-te="బలమైన <em>రైతు సమాజాన్ని</em> నిర్మిద్దాం.">Let's grow a stronger <em>farm community.</em></h2>
+      <p data-en="Whether you grow crops or source them, there's a place for you at Jai Kisan." data-te="మీరు పంటలు పండించినా లేదా కొనుగోలు చేసినా, జై కిసాన్‌లో మీకో స్థానం ఉంది.">Whether you grow crops or source them, there's a place for you at Jai Kisan.</p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-white" data-role="farmer" data-en="Join as a farmer ↗" data-te="రైతుగా చేరండి ↗">Join as a farmer ↗</button>
+        <button class="btn btn-glass" data-role="buyer" data-en="Join as a buyer ↗" data-te="కొనుగోలుదారుగా చేరండి ↗">Join as a buyer ↗</button>
+      </div>
+    </div>
+    <div class="join-art">🌱　🌾　🌿</div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow" data-en="OUR PURPOSE" data-te="మా లక్ష్యం">OUR PURPOSE</span>
+      <h2 data-en="Making agricultural trade more <em>connected.</em>" data-te="వ్యవసాయ వాణిజ్యాన్ని మరింత <em>అనుసంధానంగా.</em>">Making agricultural trade more <em>connected.</em></h2>
+    </div>
+    <div>
+      <p data-en="Jai Kisan is being built to make it easier for farmers and buyers to discover each other. We're starting in Telangana, learning from local needs, and designing for a wider Indian marketplace."
+         data-te="రైతులు మరియు కొనుగోలుదారులు ఒకరినొకరు సులభంగా కనుగొనేలా జై కిసాన్ రూపొందుతోంది. తెలంగాణలో ప్రారంభించి, భారతదేశవ్యాప్త మార్కెట్ కోసం నిర్మిస్తున్నాము.">
+        Jai Kisan is being built to make it easier for farmers and buyers to discover each other. We're starting in Telangana, learning from local needs, and designing for a wider Indian marketplace.
+      </p>
+      <ul>
+        <li>✓ Built around farmer needs</li>
+        <li>✓ Designed for mobile and desktop</li>
+        <li>✓ Telugu and English experience</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="#home">
+        <span class="logo">🌱</span>
+        <span>Jai <b>Kisan</b><small>GROW TOGETHER</small></span>
+      </a>
+      <p>A better connection between the people who grow food and the people who need it.</p>
+    </div>
+
+    <div>
+      <h4>Explore</h4>
+      <a href="#marketplace">Marketplace</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About us</a>
+    </div>
+
+    <div>
+      <h4>Get started</h4>
+      <a href="#join">For farmers</a>
+      <a href="#join">For buyers</a>
+    </div>
+
+    <div>
+      <h4>Our region</h4>
+      <p>Starting in Telangana. Growing across India.</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    © <span id="year"></span> Jai Kisan. All rights reserved.
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const languageToggle = document.getElementById("languageToggle");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+const toast = document.getElementById("toast");
+
+let currentLanguage = "en";
+let toastTimer;
+
+function setLanguage(language) {
+  currentLanguage = language;
+
+  document.documentElement.lang = language;
+  document.body.classList.toggle("telugu", language === "te");
+
+  document.querySelectorAll("[data-en][data-te]").forEach(element => {
+    element.innerHTML = element.dataset[language];
+  });
+
+  languageToggle.textContent =
+    language === "en" ? "తెలుగు" : "English";
+}
+
+languageToggle.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "te" : "en");
+});
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.textContent = isOpen ? "×" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+document.querySelectorAll("[data-role]").forEach(button => {
+  button.addEventListener("click", () => {
+    const role = button.dataset.role;
+
+    const message = currentLanguage === "en"
+      ? `${role} registration will be available in Phase 2.`
+      : `${role === "farmer" ? "రైతు" : "కొనుగోలుదారు"} నమోదు Phase 2లో అందుబాటులో ఉంటుంది.`;
+
+    showToast(message);
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
